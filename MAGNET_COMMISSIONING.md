@@ -12,7 +12,7 @@ release check and a gram-scale force measurement at the cube are still to do. Pl
 fitted and seated (without it the coil gives no usable pull). Model estimate for the link
 (`simulations/ledex_femm/`, README "Plunger link"): resistance at the cube from home to a 15 mm
 push of about 2.3 → 0.6 gf at 1 V, 13 → 4 gf at 5 V and 40 → 11 gf at 10 V; measure before use.
-LabVIEW magnet safety (see the end of this page) is still required before any nonzero `mag`.
+LabVIEW magnet safety (see the end of this page) was reported done by the user on 1 Dec 2026 (what was built is not recorded here); the first nonzero-`mag` files are the perturbation pilot and its bench file (`parameters/README.md`).
 
 **Status 27/09/2026 (historical):** the PVA 1.6 0–10 V driver arrived at the training rig; driver
 and coil were not yet wired together.
@@ -162,9 +162,9 @@ No LabVIEW edit is required for initial electrical commissioning:
   waits `magtime`, then writes 0 V.
 - Safe startup already writes `MagnetPush_Dev1 = 0 V`.
 - Normal Stop has been validated to end all loops without DAQ errors.
-- Every current training/bench parameter file keeps `mag = 0`; leave them that way.
+- Parameter files before 1 Dec keep `mag = 0`; the 1 Dec perturbation files are the first with nonzero `mag`.
 
-Before animal use or any nonzero experiment file, the canonical VI still needs:
+Before animal use or any nonzero experiment file, the canonical VI needed the items below. The user reported the magnet prerequisites done on 1 Dec 2026; which of these items were built, and how, is not recorded here (item 5 is still future work):
 
 1. a clamp from 0 V to the measured safe maximum;
 2. guaranteed 0 V on success, timeout, Stop and DAQ/error paths;

@@ -37,8 +37,9 @@ Key differences from the original task:
   rig uses the original Mathis solenoid (McMaster `69905K25`). The training rig uses a Ledex
   `195224-230` driven by a Bürkert Type 8605 (`316532`, 0–10 V command on `Dev1/ao0` /
   `MagnetPush_Dev1`), with the plunger linked to the joystick shaft. The driver was swapped
-  and a pull was felt on 22 Nov 2026; the holder is not yet locked, and force calibration
-  and the LabVIEW magnet safety work are still to do, so every parameter file keeps `mag = 0`.
+  and a pull was felt on 22 Nov 2026. The holder lock, Ledex bench and LabVIEW magnet safety work were
+  reported done on 1 Dec 2026; force per volt at the cube is not measured yet. The first files with
+  nonzero `mag` are the 1 Dec perturbation pilot and its bench file (`parameters/README.md`).
 - **Delayed, retractable reward** with an immediate auditory success cue, separating push execution from
   licking/reward for cleaner neural alignment.
 - **Planned session blocks** (via parameter files): Baseline → Random perturbation → Fixed perturbation → Washout.

@@ -7,7 +7,8 @@ columns follow: 28 `vel threshold`, 29 `reward on touch`, 30 `joystick only`,
 31 `repeat trials`. The loader in `Push Behaviour_MCHALABI.vi` reads up to 31
 columns (since 5 Nov 2026) and loads any missing optional column as 0, so
 27-, 28-, 29- and 30-column files behave as before. Every row of a file must have the same number of columns, and
-every file keeps `mag` = 0. Which file each recorded session ran is in the session → parameter file
+every file keeps `mag` = 0 except the 1 Dec perturbation files (`training/07_perturbation_*` and
+`push_bench_magnet_*`). Which file each recorded session ran is in the session → parameter file
 maps in `docs/PROJECT_PLAN.md`; a "not run with a mouse" note below was true when the file was added
 and is corrected here once a session shows otherwise.
 
@@ -30,7 +31,7 @@ and is corrected here once a session shows otherwise.
 | 12 | 13 | `end X2` | |
 | 13 | 14 | `end Y2` | |
 | 14 | 15 | `end TO` | ms dwell inside the end box. |
-| 15 | 16 | `mag` | Keep **0** until resistance. |
+| 15 | 16 | `mag` | Magnet command (V on AO0), sent for `magtime` at trial start (Case 2). **0** in every file except the 1 Dec perturbation files. |
 | 16 | 17 | `magtime` | Dummy 25 on zero-force rows. |
 | 17 | 18 | `watertime` | ms. 130 / 185 / 240 → 4 / 6 / 8 µl. |
 | 18 | 19 | `timeout` | Case 0 inter-trial wait (ms). |
@@ -139,6 +140,23 @@ With `repeat trials` = 1 a row only advances on a success, so each block length 
 `training/06_spout_broad_zone_4-8mm_hold50ms_spout2p6-3p5_home2p45-2p52_move1s_cons2s_iti3s.txt` (26 Nov; 31 columns, 500 identical rows) is that `3p3mm` file paid on the broad 4-8 mm zone instead of a threshold: end push box 2.235-2.365 V (as in the `04_broad_zone_4-8mm_*` files) and `end TO` 50 ms, so the cube must stay in the zone for 50 ms and pushing past 8 mm leaves it. Every other column is identical (home 2.45-2.52 V, `move time` 1000, spout 3.5 → 2.6 V, settle 300, consumption 2000, ITI 3000, 58 ms water, `repeat trials` 1). Set `Session start spout (V)` to 3.5. Not bench-tested, not run with a mouse.
 
 `training/06_spout_narrow_zone_4p5-7p5mm_hold50ms_spout2p6-3p5_home2p45-2p52_move1s_cons2s_iti3s.txt` (27 Nov; 31 columns, 500 identical rows) is that broad-zone file with the end push box narrowed to 2.251-2.349 V (the 4.5-7.5 mm zone of the `05_narrow_zone_4p5-7p5mm_*` files). Only columns 11 and 13 differ; `end TO` stays 50 ms and every other column is identical. Set `Session start spout (V)` to 3.5. Not bench-tested, not run with a mouse.
+
+`training/07_perturbation_pilot_30baseline_100random_100fixed_270washout_move1p5s.txt` (1 Dec; 31 columns, 500 rows; the first perturbation file, for blackmamba) is `06_spout_narrow_zone_4p5-7p5mm_hold50ms_spout2p6-3p5_home2p45-2p52_move1s_cons2s_iti3s.txt` with `move time` 1500 ms (was 1000) and per-row `mag` (column 16), `magtime` (column 17) and `start X2` (column 8); every other column is the same on every row. Column 8 sets when the magnet fires: Case 1 waits until push ≤ `start X2`, then Case 2 logs code 3 and sets the magnet occurrence. 5.00 = at paw release, 2.425 V ≈ 2 mm and 2.387 V ≈ 3.3 mm (the `06_spout_2mm` / `06_spout_3p3mm` thresholds). Perturbed rows drive AO0 at `mag` V for `magtime` = 100 ms (one pulse, codes 20 / 21); `mag` 0 rows keep the dummy `magtime` 25.
+- Rows 1-30, baseline: `mag` 0, onset at release.
+- Rows 31-130, random: 86 perturbed rows, 1 / 3 / 5 V × onset 2 / 3.3 mm (14-15 of each), and 14 catch rows (`mag` 0, onset at release); no condition twice in a row.
+- Rows 131-230, fixed: 93 rows of 3 V at 2 mm and 7 catch rows (`mag` 0, onset at 2 mm).
+- Rows 231-500, washout: `mag` 0, onset at release.
+
+`repeat trials` = 1 on every row (intentional for now): blocks count rewards, washout starts after 230 rewards, and a timed-out perturbed row comes back with the same condition. Force per volt at the cube is not measured (22 Nov coil current: 1 V 0.074 A, 3 V 0.121 A, 5 V 0.18 A). Case 1 has no movement timeout yet (`docs/PROJECT_PLAN.md`, "Case 1 movement timeout"): on rows with a 2.425 / 2.387 V start threshold, a mouse that releases and does not push that far keeps the trial in Case 1 until it does. Set `Session start spout (V)` to 3.5. Not bench-tested, not run with a mouse.
+
+`push_bench_magnet_1-3-5V_onset2mm-3p3mm_nocue.txt` (1 Dec; 31 columns, 18 rows) is the animal-free bench file for the perturbation pilot: pilot rows with no water (`watertime` 0), no reward cue (`cue duration` 0; the go cue still sounds, it has no file column) and the spout held at 2.6 V (extend = retract = 2.60; set `Session start spout (V)` to 2.6). Rows 1-6 are 1 V, 7-12 3 V, 13-18 5 V; in each group three rows with onset at 2 mm (2.425 V), then three at 3.3 mm (2.387 V); `magtime` 100, `move time` 1500, zone 4.5-7.5 mm with `end TO` 50. `repeat trials` = 1, so each row needs a zone hold to advance. Checks:
+- code 20 value = the row's `mag`, code 21 about 100 ms later, AO0 back at 0 V after every pulse;
+- code 3 value = row (`scripts/check_row_mapping.py`);
+- latency from the `ai1` threshold crossing to code 20 (and to visible cube motion);
+- release without pushing for > 1.5 s: until the Case 1 timeout is built the trial waits in Case 1; after it, code 5 at `move time` after code 6;
+- Normal Stop during a pulse.
+
+Not bench-tested.
 
 `push_bench_spout2p6-3p5_water-loop.txt` (17 Nov; 31 columns, 23 rows) is the bench file for that training file, animal-free, built while it had consumption 3500 / ITI 4300 (kept at those values as the record of what was tested). Rows 1-3 are its stationary rows 1-3 (4.5-7.5 mm zone, spout held at 3.5 V); rows 4-23 are its row 31 at that time (push ≤ 2.425 V, spout 3.5 → 2.6 V, settle 300, consumption 3500, ITI 4300), repeated 20 times. `repeat trials` = 1. Set `Session start spout (V)` to 3.5. Trigger each trial by hand: finger on the pad, wait for the go cue, lift, push the cube; to stress the ITI, re-touch the pad and hold the cube home straight after each success. Checks:
 - codes 13 / 18 = 3.5 / 3.5 on rows 1-3 and 3.5 / 2.6 from row 4;
@@ -295,7 +313,7 @@ actually exercised. It does not test the magnet; magnet tests follow
 | Pad-contact shaping (supervised fallback) | Rewards pad contact without requiring joystick movement | Use `training/01_pad_contact_shaping_50ms.txt` (or `_250ms`) only after a hand-contact bench test. Its full-range home/end boxes make joystick position irrelevant within 0–5 V. It does not require release-to-rearm, so held contact can earn another reward after each 2 s ITI; supervise reward count and stop if this is not intended. |
 | 6 Delay / retractable spout | Files exist (`06_delay_*`) | Load 0 → 250 → 500; use 1000 only if desired and tolerated. Do not change the zone in those sessions. |
 | 8 Shadow block labels | No column for block ID; magnet not yet force-calibrated | Run `08_shadow` as one 300-trial zero-force session. Split 50/75/100/75 later if needed. |
-| 9 Experiment (Baseline / Random / Fixed / Washout) | Random/Fixed need a force-calibrated magnet | Baseline ≈ `07_expert`. Do not write `mag ≠ 0` files yet. |
+| 9 Experiment (Baseline / Random / Fixed / Washout) | Now one parameter file (1 Dec) | `training/07_perturbation_pilot_30baseline_100random_100fixed_270washout_move1p5s.txt` (see above). Force per volt at the cube is not measured yet. |
 
 ## Front panel during these files
 
