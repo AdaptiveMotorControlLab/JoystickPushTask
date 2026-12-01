@@ -199,7 +199,7 @@ handle into tower motion, gap and resistance (`results/lever/lever_table.csv`,
   metal joystick screwed onto the lever stub. Heights from the measured component and holder
   (section above); pivot 24.5 mm below the shaft base (20.3-28.3).
 - Ten M3 washers would seat on the joystick's base transition at 9.4-17.4 mm above the shaft base; the
-  cube handle spans 73.55-100.55 mm (push taken at 93.0 mm, world Z 137.18). The three cube holes change
+  cube handle spans 73.45-100.45 mm (push taken at 93.0 mm, world Z 137.18). The three cube holes change
   the result by < 0.02 mm. The cube sits in the front hole (`CUBE_HOLE` in `rig_geometry.py`, push face
   2.05 mm from the shaft axis), which changed the forces by < 1 %. All figures and tables on this page
   were rerun on 26 Nov 2026 with the metal joystick and the 27 mm cube.

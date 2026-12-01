@@ -15,7 +15,7 @@ joystick-1d-axis-constrainer, joystick-handle-cube):
   6.35 mm x 8 mm, 2.5 mm transition, 2.74 mm arm, rounded tip. Screwed onto the stub it stands 1 mm higher than the
   printed 89 mm PLA shaft did (cone on the stub top, base Z 43.18; archived), so the shaft base is at Z 44.18.
 - Cube handle: narrow 11.5 x 11.5 x 27 mm cube (26 Nov revision for the metal joystick, not printed yet), front hole
-  (nearest the push face), push face 2.05 mm from the shaft axis; cube shaft z 73.55-100.55 (world 117.73-144.73, top
+  (nearest the push face), push face 2.05 mm from the shaft axis; cube shaft z 73.45-100.45 (world 117.63-144.63, top 0.1 mm below
   where the 15.1 mm cube's was). The push is taken at world Z 137.18 (shaft z 93.0), where the paw met the 15.1 mm
   cube (its mid-height), not at the tall cube's mid-height, so the lever ratios do not move with the cube height.
 - Constrainer: lower 10 mm is a socket (inner 32 mm) over the frame -> spans Z 15.41-71.41; walls 6 mm above the
@@ -53,8 +53,8 @@ SHAFT_R = 2.74 / 2                              # arm radius (at the constrainer
 SHAFT_BASE_R, SHAFT_ARM_Z = 6.35 / 2, 10.5      # base radius; the arm is straight above the 2.5 mm transition
 SHAFT_G = 1.6                                   # measured mass (aluminium, ~2.3 g/cm^3 over the solid model)
 SHAFT_E_MPA = 69e3                              # aluminium Young's modulus (PLA ~3.5e3)
-CUBE_STL = "joystick-handle-cube/joystick_handle_cube_11p5_h27_d3p1_dp8.stl"   # 11.5 x 11.5 x 27 mm, not printed yet
-CUBE_H, CUBE_HOLE_D, CUBE_HOLE_DEPTH = 27.0, 3.1, 8.0   # height; ball-ended hole diameter and depth to the tip apex
+CUBE_STL = "joystick-handle-cube/joystick_handle_cube_11p5_h27_d2p9_dp8.stl"   # 11.5 x 11.5 x 27 mm, the cube in use
+CUBE_H, CUBE_HOLE_D, CUBE_HOLE_DEPTH = 27.0, 2.9, 8.0   # height; ball-ended hole diameter and depth to the tip apex
 CUBE_STL_Z0 = -1.5                             # cube bottom face in its STL frame (make_handle_cube.py)
 # Shaft z of the cube STL origin: the shaft end sits level with the centre of the hole's ball end (the same rule gave
 # 88.9 for the 10 mm cube, 3.2 x 3.2 mm holes). Not measured on the rig; printed holes come out slightly small.

@@ -6,10 +6,10 @@ Each hole is a cylinder with a hemispherical (ball-end) tip; "depth" below is to
 
 Metal-joystick revisions (80 mm joystick, 2.74-2.75 mm arm, rounded tip): 27 mm tall, holes 8 mm deep. The top is at
 the same height as the 15.1 mm cube's on the printed 89 mm shaft (world Z 144.73; simulations/ledex_femm/rig_geometry.py).
-The first print (d3.1, 26 Nov) fits loosely on the arm (user, 27 Nov), so d3.0 and d2.9 were added (27 Nov, not printed):
-d3.0 should still slide on, d2.9 is the tighter one. Only the hole diameter changed.
+The first print (d3.1, 26 Nov) fit loosely on the arm (user, 27 Nov), so d3.0 and d2.9 were added (27 Nov). d2.9 is the
+one the user ended up using (1 Dec); the d3.1 and d3.0 files are in archive/joystick-handle-cube/. Only the hole diameter differs.
 
-    python make_handle_cube.py                 # writes CURRENT (the one the rig model uses)
+    python make_handle_cube.py                 # writes CURRENT (d2.9, the one in use and the one the rig model uses)
     python make_handle_cube.py NAME [NAME ...] # writes the named revisions
     python make_handle_cube.py --check-old     # rebuilds h14p1 (d3.2, depth 3.2) and compares to its archived STEP
     python make_handle_cube.py --check-h15p1   # rebuilds h15p1 (d3.3, depth 4.2) and compares to its archived STEP
@@ -48,11 +48,11 @@ def build(height, hole_d, hole_depth):
 REVISIONS = {   # name: (height, hole diameter, hole depth)
     "joystick_handle_cube_11p5_h14p1": (14.1, 3.2, 3.2),
     "joystick_handle_cube_11p5_h15p1_d3p3_dp4p2": (15.1, 3.3, 4.2),
-    "joystick_handle_cube_11p5_h27_d3p1_dp8": (27.0, 3.1, 8.0),     # metal joystick, printed 26 Nov: loose fit
-    "joystick_handle_cube_11p5_h27_d3p0_dp8": (27.0, 3.0, 8.0),     # metal joystick, 27 Nov, not printed
-    "joystick_handle_cube_11p5_h27_d2p9_dp8": (27.0, 2.9, 8.0),     # metal joystick, 27 Nov, not printed (tighter)
+    "joystick_handle_cube_11p5_h27_d3p1_dp8": (27.0, 3.1, 8.0),     # metal joystick, printed 26 Nov: loose fit (archived)
+    "joystick_handle_cube_11p5_h27_d3p0_dp8": (27.0, 3.0, 8.0),     # metal joystick, 27 Nov, not used (archived)
+    "joystick_handle_cube_11p5_h27_d2p9_dp8": (27.0, 2.9, 8.0),     # metal joystick, 27 Nov, the one in use (1 Dec)
 }
-CURRENT = "joystick_handle_cube_11p5_h27_d3p1_dp8"
+CURRENT = "joystick_handle_cube_11p5_h27_d2p9_dp8"
 
 
 def check(name):
