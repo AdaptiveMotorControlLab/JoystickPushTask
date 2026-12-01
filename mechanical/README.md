@@ -30,7 +30,7 @@ README (printed holes come out ~0.3-0.4 mm small; print `fit_test` first).
 | `joystick/` | `joystick_metal_80mm`, `make_joystick_metal.py` | reference, not printed; to replace the printed shaft on the rig | 80 mm metal joystick (base Ø6.35 × 8 mm, 2.5 mm transition, Ø2.74 mm arm, rounded tip) that screws onto the thumbstick stub; the cube slides onto its tip. The printed 89 mm PLA shaft still on the rig is archived in `archive/joystick/`. |
 | `TS-1D1S00A-1294_stripped/` | `TS-1D1S00A-1294_stripped` | reference, not printed | Measured APEM TS-1D1S00A-1294 Hall base (castle cap removed). |
 | `joystick-holder/` | `joystick_holder` | printed, on the rig | Breadboard holder for the component. |
-| `joystick-handle-cube/` | `joystick_handle_cube_11p5_h27_d3p1_dp8`, `make_handle_cube.py` | newest revision (26 Nov), for the metal joystick, not printed; the 15.1 mm one on the rig and older revisions archived | Narrow rounded-cube push object, 11.5 × 11.5 × 27 mm; the script regenerates it. |
+| `joystick-handle-cube/` | `joystick_handle_cube_11p5_h27_d3p1_dp8`, `..._d3p0_dp8`, `..._d2p9_dp8`, `make_handle_cube.py` | 27 mm revisions for the metal joystick: d3.1 printed (loose), d3.0 and d2.9 not printed; the 15.1 mm one on the rig and older revisions archived | Narrow rounded-cube push object, 11.5 × 11.5 × 27 mm; the script regenerates it. |
 | `joystick-1d-axis-constrainer/` | `..._38x38x56_ledex_wide_window`, `make_wide_window.py` | wide-window revision, printed, on the rig | Stepped hollow box that limits the joystick to one axis; home wall open over almost its whole width for the plunger link. |
 | `ledex-holder-adjustable/` | base, upright, carriage, `link_collar`, `link_bar`, `fit_test`, `make_ledex_holder.py` | holder, collar and link printed and mounted 1 Nov | Adjustable Ledex holder and plunger link (see its README). |
 | `ledex-195224-model/` | `ledex_body`, `ledex_plunger` | reference, not printed | Ledex body and plunger from the datasheet drawing. |
@@ -54,19 +54,22 @@ README (printed holes come out ~0.3-0.4 mm small; print `fit_test` first).
   fillets, three blind holes along the push axis (push face 2.05 / 5.75 / 9.45 mm from the shaft axis).
   The 27 mm revision (26 Nov) is for the 80 mm metal joystick, whose tip ends 5.45 mm below the old cube's
   bottom: same footprint and top height (world Z 144.73), the body runs down to Z 117.73 and the Ø3.1 × 8 mm
-  holes grip 6.45 mm of the 2.74 mm arm (tip at the centre of the ball end). Ø3.1 is a snug-fit guess
-  (printed holes come out ~0.3-0.4 mm small); check it on `fit_test` (holes 2.8-3.6) before printing the cube.
+  holes grip 6.45 mm of the 2.74 mm arm (tip at the centre of the ball end). The Ø3.1 print fits loosely
+  on the arm (user, 27 Nov), so Ø3.0 and Ø2.9 versions were generated (27 Nov, not printed; only the hole
+  diameter differs). `fit_test` (holes 2.8-3.6) can settle the fit if neither is right.
   The cube bottom is 11.9 mm lower than before: check it clears the rest platform at home. The
   shaft goes in the front hole (nearest the mouse) so the paw cannot touch cube and rest pad together. At home
   the cube is 2 mm from the rest platform (3 Nov). `make_handle_cube.py` (CadQuery, ball-ended holes) writes
-  the newest revision and can rebuild the 14.1 mm one for comparison; only the newest is kept here:
+  any named revision and can rebuild the 14.1 mm one for comparison; only the 27 mm revisions are kept here:
 
   | Revision | Height | Holes (diameter × depth) | Volume | Where |
   | --- | --- | --- | --- | --- |
   | `joystick_handle_cube_11p5` (17 Oct) | 10.0 mm | 3.2 × 3.2 mm | 1130 mm³ | archive; used by the force models until 15 Nov |
   | `joystick_handle_cube_11p5_h14p1` (28 Oct) | 14.1 mm | 3.2 × 3.2 mm | 1641 mm³ | archive |
   | `joystick_handle_cube_11p5_h15p1_d3p3_dp4p2` (5 Nov) | 15.1 mm | 3.3 × 4.2 mm | 1736 mm³ | archive; on the rig with the printed shaft |
-  | `joystick_handle_cube_11p5_h27_d3p1_dp8` (26 Nov) | 27.0 mm | 3.1 × 8.0 mm | 3143 mm³ | here; for the metal joystick, not printed |
+  | `joystick_handle_cube_11p5_h27_d3p1_dp8` (26 Nov) | 27.0 mm | 3.1 × 8.0 mm | 3143 mm³ | here; metal joystick, printed, loose on the arm (user, 27 Nov) |
+  | `joystick_handle_cube_11p5_h27_d3p0_dp8` (27 Nov) | 27.0 mm | 3.0 × 8.0 mm | 3153 mm³ | here; metal joystick, not printed |
+  | `joystick_handle_cube_11p5_h27_d2p9_dp8` (27 Nov) | 27.0 mm | 2.9 × 8.0 mm | 3163 mm³ | here; metal joystick, not printed (tighter) |
 
   `simulations/ledex_femm/rig_geometry.py` uses the 27 mm cube on the metal joystick (`CUBE_STL`, cube at shaft z
   73.55-100.55). The push is still taken at world Z 137.18 (the 15.1 mm cube's mid-height on the printed shaft),

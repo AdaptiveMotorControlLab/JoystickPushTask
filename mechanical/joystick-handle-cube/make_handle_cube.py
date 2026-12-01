@@ -4,11 +4,13 @@ Coordinates match the earlier exports: x across the cube, y along the push axis,
 at z = -1.5. Three blind holes open in the bottom face for the shaft (front hole = y 0.55, nearest the mouse).
 Each hole is a cylinder with a hemispherical (ball-end) tip; "depth" below is to the tip apex.
 
-Current revision (26 Nov 2026) for the 80 mm metal joystick (2.74 mm arm, rounded tip): 27 mm tall, 3.1 x 8 mm holes.
-The tip sits at the centre of the hole's ball end (6.45 mm of arm in the cube) and the top is at the same height as
-the 15.1 mm cube's on the printed 89 mm shaft (world Z 144.73; simulations/ledex_femm/rig_geometry.py).
+Metal-joystick revisions (80 mm joystick, 2.74-2.75 mm arm, rounded tip): 27 mm tall, holes 8 mm deep. The top is at
+the same height as the 15.1 mm cube's on the printed 89 mm shaft (world Z 144.73; simulations/ledex_femm/rig_geometry.py).
+The first print (d3.1, 26 Nov) fits loosely on the arm (user, 27 Nov), so d3.0 and d2.9 were added (27 Nov, not printed):
+d3.0 should still slide on, d2.9 is the tighter one. Only the hole diameter changed.
 
-    python make_handle_cube.py                 # writes the current revision (h27, d3.1, depth 8)
+    python make_handle_cube.py                 # writes CURRENT (the one the rig model uses)
+    python make_handle_cube.py NAME [NAME ...] # writes the named revisions
     python make_handle_cube.py --check-old     # rebuilds h14p1 (d3.2, depth 3.2) and compares to its archived STEP
     python make_handle_cube.py --check-h15p1   # rebuilds h15p1 (d3.3, depth 4.2) and compares to its archived STEP
 """
@@ -46,7 +48,9 @@ def build(height, hole_d, hole_depth):
 REVISIONS = {   # name: (height, hole diameter, hole depth)
     "joystick_handle_cube_11p5_h14p1": (14.1, 3.2, 3.2),
     "joystick_handle_cube_11p5_h15p1_d3p3_dp4p2": (15.1, 3.3, 4.2),
-    "joystick_handle_cube_11p5_h27_d3p1_dp8": (27.0, 3.1, 8.0),     # current, metal joystick
+    "joystick_handle_cube_11p5_h27_d3p1_dp8": (27.0, 3.1, 8.0),     # metal joystick, printed 26 Nov: loose fit
+    "joystick_handle_cube_11p5_h27_d3p0_dp8": (27.0, 3.0, 8.0),     # metal joystick, 27 Nov, not printed
+    "joystick_handle_cube_11p5_h27_d2p9_dp8": (27.0, 2.9, 8.0),     # metal joystick, 27 Nov, not printed (tighter)
 }
 CURRENT = "joystick_handle_cube_11p5_h27_d3p1_dp8"
 
@@ -66,8 +70,9 @@ if __name__ == "__main__":
         check("joystick_handle_cube_11p5_h15p1_d3p3_dp4p2")
         sys.exit()
     here = os.path.dirname(os.path.abspath(__file__))
-    s = build(*REVISIONS[CURRENT])
-    bb = s.val().BoundingBox()
-    print(CURRENT, "volume", s.val().Volume(), "size", round(bb.xlen, 3), round(bb.ylen, 3), round(bb.zlen, 3))
-    cq.exporters.export(s, os.path.join(here, CURRENT + ".step"))
-    cq.exporters.export(s, os.path.join(here, CURRENT + ".stl"), tolerance=0.005, angularTolerance=0.05)
+    for name in sys.argv[1:] or [CURRENT]:
+        s = build(*REVISIONS[name])
+        bb = s.val().BoundingBox()
+        print(name, "volume", s.val().Volume(), "size", round(bb.xlen, 3), round(bb.ylen, 3), round(bb.zlen, 3))
+        cq.exporters.export(s, os.path.join(here, name + ".step"))
+        cq.exporters.export(s, os.path.join(here, name + ".stl"), tolerance=0.005, angularTolerance=0.05)
