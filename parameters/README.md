@@ -147,13 +147,13 @@ With `repeat trials` = 1 a row only advances on a success, so each block length 
 - Rows 131-230, fixed: 93 rows of 3 V at 2 mm and 7 catch rows (`mag` 0, onset at 2 mm).
 - Rows 231-500, washout: `mag` 0, onset at release.
 
-`repeat trials` = 1 on every row (intentional for now): blocks count rewards, washout starts after 230 rewards, and a timed-out perturbed row comes back with the same condition. Force per volt at the cube is not measured (22 Nov coil current: 1 V 0.074 A, 3 V 0.121 A, 5 V 0.18 A). Case 1 has no movement timeout yet (`docs/PROJECT_PLAN.md`, "Case 1 movement timeout"): on rows with a 2.425 / 2.387 V start threshold, a mouse that releases and does not push that far keeps the trial in Case 1 until it does. Set `Session start spout (V)` to 3.5. Not bench-tested, not run with a mouse.
+`repeat trials` = 1 on every row (intentional for now): blocks count rewards, washout starts after 230 rewards, and a timed-out perturbed row comes back with the same condition. Force per volt at the cube is not measured (22 Nov coil current: 1 V 0.074 A, 3 V 0.121 A, 5 V 0.18 A). Case 1 movement timeout built in the VI on 1 Dec, not bench-tested yet (`docs/PROJECT_PLAN.md`, "Case 1 movement timeout"): on rows with a 2.425 / 2.387 V start threshold, a mouse that releases and does not push that far should get a timeout (code 5, no code 3 / 20 / 21) at `move time` after release. Set `Session start spout (V)` to 3.5. Not bench-tested, not run with a mouse.
 
 `push_bench_magnet_1-3-5V_onset2mm-3p3mm_nocue.txt` (1 Dec; 31 columns, 18 rows) is the animal-free bench file for the perturbation pilot: pilot rows with no water (`watertime` 0), no reward cue (`cue duration` 0; the go cue still sounds, it has no file column) and the spout held at 2.6 V (extend = retract = 2.60; set `Session start spout (V)` to 2.6). Rows 1-6 are 1 V, 7-12 3 V, 13-18 5 V; in each group three rows with onset at 2 mm (2.425 V), then three at 3.3 mm (2.387 V); `magtime` 100, `move time` 1500, zone 4.5-7.5 mm with `end TO` 50. `repeat trials` = 1, so each row needs a zone hold to advance. Checks:
 - code 20 value = the row's `mag`, code 21 about 100 ms later, AO0 back at 0 V after every pulse;
 - code 3 value = row (`scripts/check_row_mapping.py`);
 - latency from the `ai1` threshold crossing to code 20 (and to visible cube motion);
-- release without pushing for > 1.5 s: until the Case 1 timeout is built the trial waits in Case 1; after it, code 5 at `move time` after code 6;
+- release without pushing for > 1.5 s (Case 1 timeout, built 1 Dec): code 5 about `move time` after code 6, no code 3 / 20 / 21 for that trial, the same row again (`repeat trials`), then a normal next trial;
 - Normal Stop during a pulse.
 
 Not bench-tested.
