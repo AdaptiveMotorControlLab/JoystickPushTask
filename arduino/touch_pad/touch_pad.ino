@@ -27,7 +27,7 @@ const unsigned long BIN_US = MAINS_PERIOD_US / N_BINS;
 // exponential scale between these limits. Clockwise = more sensitive (lower threshold).
 const float THR_MIN = 20.0;
 const float THR_MAX = 5000.0;
-const float OFF_FRACTION = 0.5;        // OFF threshold = 0.5 x ON (hysteresis)
+const float OFF_FRACTION = 0.75;       // OFF threshold = 0.75 x ON (hysteresis; was 0.5)
 const unsigned long TOUCH_HOLD_MS = 20;   // above ON for this long before D2 goes HIGH
 const unsigned long RELEASE_HOLD_MS = 4;  // below OFF for this long before D2 goes LOW
 

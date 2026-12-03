@@ -65,7 +65,8 @@ A mouse on the pad is an antenna for mains hum: the readings swing at 50 Hz, and
 as large as the touch signal itself. The first mouse session (16 Oct 2026) with the old sketch
 showed `ai2` toggling every ~20 ms (high ~13 ms, low ~8 ms) whenever the threshold sat near the
 paw signal, so a 100 ms `home TO` hold almost never completed. The sketch averages over
-exactly one mains period (cancels the hum) and uses wide hysteresis (`OFF_FRACTION` 0.5).
+exactly one mains period (cancels the hum) and uses hysteresis (`OFF_FRACTION` 0.75; it was
+0.5 until 2 Dec 2026, which latched the pad ON after lift-off at sensitive knob settings).
 Each reading is weighted by its duration (touched readings last several ms) and split across
 2 ms bins, so the window is exactly 20 ms long; it slides every 2 ms, and `delta` must stay
 below `off_thr` for 4 ms before releasing. The first mains-filter version (16 Oct) decided only
@@ -111,7 +112,7 @@ interference remains.
 | `N_SAMPLES` | 20 | Samples per reading; higher = less noise, slower |
 | `THR_MIN`, `THR_MAX` | 20, 5000 | Knob range of the ON threshold (raw counts) |
 | `MAINS_PERIOD_US`, `N_BINS` | 20000, 10 | Averaging window (one mains period) and number of steps it slides in (2 ms). Use 16667 on 60 Hz mains |
-| `OFF_FRACTION` | 0.5 | Release threshold as a fraction of ON (hysteresis) |
+| `OFF_FRACTION` | 0.75 | Release threshold as a fraction of ON (hysteresis). Higher = releases more easily after lift-off, but light touches can drop out; lower = steadier holds, but the pad can stay ON after lift-off |
 | `TOUCH_HOLD_MS`, `RELEASE_HOLD_MS` | 20, 4 | Time above ON / below OFF needed to switch |
 | `DRIFT_ALPHA`, `DROP_ALPHA` | 0.0025, 0.22 | Baseline tracking per `BASELINE_STEP_MS` (10 ms) step while released (~4 s drift, ~40 ms drop) |
 | `PRINT_INTERVAL_MS` | 20 | Serial output interval |
