@@ -7,7 +7,8 @@ Each hole is a cylinder with a hemispherical (ball-end) tip; "depth" below is to
 Metal-joystick revisions (80 mm joystick, 2.74-2.75 mm arm, rounded tip): 27 mm tall, holes 8 mm deep. The top is at
 the same height as the 15.1 mm cube's on the printed 89 mm shaft (world Z 144.73; simulations/ledex_femm/rig_geometry.py).
 The first print (d3.1, 26 Nov) fit loosely on the arm (user, 27 Nov), so d3.0 and d2.9 were added (27 Nov). d2.9 is the
-one the user ended up using (1 Dec); the d3.1 and d3.0 files are in archive/joystick-handle-cube/. Only the hole diameter differs.
+one the user ended up using (1 Dec); the d3.1 and d3.0 files are in archive/joystick-handle-cube/. d2.9 still sits too loosely
+on the arm (user, 1 Dec), so d2.8 and d2.75 were added (1 Dec). Only the hole diameter differs.
 
     python make_handle_cube.py                 # writes CURRENT (d2.9, the one in use and the one the rig model uses)
     python make_handle_cube.py NAME [NAME ...] # writes the named revisions
@@ -50,7 +51,9 @@ REVISIONS = {   # name: (height, hole diameter, hole depth)
     "joystick_handle_cube_11p5_h15p1_d3p3_dp4p2": (15.1, 3.3, 4.2),
     "joystick_handle_cube_11p5_h27_d3p1_dp8": (27.0, 3.1, 8.0),     # metal joystick, printed 26 Nov: loose fit (archived)
     "joystick_handle_cube_11p5_h27_d3p0_dp8": (27.0, 3.0, 8.0),     # metal joystick, 27 Nov, not used (archived)
-    "joystick_handle_cube_11p5_h27_d2p9_dp8": (27.0, 2.9, 8.0),     # metal joystick, 27 Nov, the one in use (1 Dec)
+    "joystick_handle_cube_11p5_h27_d2p9_dp8": (27.0, 2.9, 8.0),     # metal joystick, 27 Nov, the one in use (1 Dec), still loose
+    "joystick_handle_cube_11p5_h27_d2p8_dp8": (27.0, 2.8, 8.0),     # metal joystick, 1 Dec, not printed yet
+    "joystick_handle_cube_11p5_h27_d2p75_dp8": (27.0, 2.75, 8.0),   # metal joystick, 1 Dec, not printed yet
 }
 CURRENT = "joystick_handle_cube_11p5_h27_d2p9_dp8"
 

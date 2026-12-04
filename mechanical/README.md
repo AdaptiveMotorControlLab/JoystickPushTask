@@ -30,9 +30,9 @@ README (printed holes come out ~0.3-0.4 mm small; print `fit_test` first).
 | `joystick/` | `joystick_metal_80mm`, `make_joystick_metal.py` | reference, not printed; to replace the printed shaft on the rig | 80 mm metal joystick (base Ø6.35 × 8 mm, 2.5 mm transition, Ø2.74 mm arm, rounded tip) that screws onto the thumbstick stub; the cube slides onto its tip. The printed 89 mm PLA shaft still on the rig is archived in `archive/joystick/`. |
 | `TS-1D1S00A-1294_stripped/` | `TS-1D1S00A-1294_stripped` | reference, not printed | Measured APEM TS-1D1S00A-1294 Hall base (castle cap removed). |
 | `joystick-holder/` | `joystick_holder` | printed, on the rig | Breadboard holder for the component. |
-| `joystick-handle-cube/` | `joystick_handle_cube_11p5_h27_d2p9_dp8`, `make_handle_cube.py` | 27 mm cube for the metal joystick, Ø2.9 hole version, the one in use (user, 1 Dec); the d3.1 and d3.0 versions and older revisions archived | Narrow rounded-cube push object, 11.5 × 11.5 × 27 mm; the script regenerates it. |
-| `joystick-1d-axis-constrainer/` | `..._38x38x56_ledex_wide_window`, `make_wide_window.py` | wide-window revision, printed, on the rig | Stepped hollow box that limits the joystick to one axis; home wall open over almost its whole width for the plunger link. |
-| `ledex-holder-adjustable/` | base, upright, carriage, `link_collar`, `link_bar`, `fit_test`, `make_ledex_holder.py` | holder, collar and link printed and mounted 1 Nov | Adjustable Ledex holder and plunger link (see its README). |
+| `joystick-handle-cube/` | `joystick_handle_cube_11p5_h27_d2p9_dp8`, `..._d2p8_dp8`, `..._d2p75_dp8`, `make_handle_cube.py` | 27 mm cube for the metal joystick, Ø2.9 hole version in use (user, 1 Dec) but still loose; Ø2.8 and Ø2.75 generated 1 Dec, not printed; the d3.1 and d3.0 versions and older revisions archived | Narrow rounded-cube push object, 11.5 × 11.5 × 27 mm; the script regenerates it. |
+| `joystick-1d-axis-constrainer/` | `..._38x38x56_ledex_wide_window`, `make_wide_window.py`; `..._ledex_front_slit`, `..._ledex_front_exit`, `make_front_exit.py` | front-slit revision printed and fitted (user, 2 Dec), replacing the wide window; front-exit generated 1 Dec, not printed | Stepped hollow box that limits the joystick to one axis; home wall open over almost its whole width for the plunger link. |
+| `ledex-holder-adjustable/` | base, upright, carriage, `link_collar`, `link_bar`, `fit_test`, `make_ledex_holder.py`; snap link set (`snap_link_pre*`, `plunger_pin_press*`, `link_collar_axle*`, `make_snap_link.py`, `check_snap_link.py`) | holder, collar and link printed and mounted 1 Nov; snap link set generated 1 Dec, not printed | Adjustable Ledex holder and plunger link (see its README). |
 | `ledex-195224-model/` | `ledex_body`, `ledex_plunger` | reference, not printed | Ledex body and plunger from the datasheet drawing. |
 
 ## Joystick component and holder
@@ -56,11 +56,12 @@ README (printed holes come out ~0.3-0.4 mm small; print `fit_test` first).
   bottom: same footprint and top height (world Z 144.73), the body runs down to Z 117.73 and the Ø3.1 × 8 mm
   holes grip 6.45 mm of the 2.74 mm arm (tip at the centre of the ball end). The Ø3.1 print fit loosely
   on the arm (user, 27 Nov), so Ø3.0 and Ø2.9 versions were generated (27 Nov; only the hole diameter
-  differs). The Ø2.9 one is the one the user ended up using (user, 1 Dec); Ø3.1 and Ø3.0 are archived.
+  differs). The Ø2.9 one is the one the user ended up using (user, 1 Dec); Ø3.1 and Ø3.0 are archived. Ø2.9 still
+  does not sit tightly (user, 1 Dec), so Ø2.8 and Ø2.75 were generated (1 Dec, not printed).
   The cube bottom is 11.9 mm lower than before: check it clears the rest platform at home. The
   shaft goes in the front hole (nearest the mouse) so the paw cannot touch cube and rest pad together. At home
   the cube is 2 mm from the rest platform (3 Nov). `make_handle_cube.py` (CadQuery, ball-ended holes) writes
-  any named revision (it writes next to itself) and can rebuild the 14.1 mm one for comparison; only the Ø2.9 revision is kept here:
+  any named revision (it writes next to itself) and can rebuild the 14.1 mm one for comparison; the Ø2.9, Ø2.8 and Ø2.75 revisions are kept here:
 
   | Revision | Height | Holes (diameter × depth) | Volume | Where |
   | --- | --- | --- | --- | --- |
@@ -69,7 +70,9 @@ README (printed holes come out ~0.3-0.4 mm small; print `fit_test` first).
   | `joystick_handle_cube_11p5_h15p1_d3p3_dp4p2` (5 Nov) | 15.1 mm | 3.3 × 4.2 mm | 1736 mm³ | archive; on the rig with the printed shaft |
   | `joystick_handle_cube_11p5_h27_d3p1_dp8` (26 Nov) | 27.0 mm | 3.1 × 8.0 mm | 3143 mm³ | archive; metal joystick, printed, loose on the arm (user, 27 Nov) |
   | `joystick_handle_cube_11p5_h27_d3p0_dp8` (27 Nov) | 27.0 mm | 3.0 × 8.0 mm | 3153 mm³ | archive; metal joystick, not used (user, 1 Dec) |
-  | `joystick_handle_cube_11p5_h27_d2p9_dp8` (27 Nov) | 27.0 mm | 2.9 × 8.0 mm | 3163 mm³ | here; metal joystick, the one in use (user, 1 Dec) |
+  | `joystick_handle_cube_11p5_h27_d2p9_dp8` (27 Nov) | 27.0 mm | 2.9 × 8.0 mm | 3163 mm³ | here; metal joystick, the one in use (user, 1 Dec), still loose |
+  | `joystick_handle_cube_11p5_h27_d2p8_dp8` (1 Dec) | 27.0 mm | 2.8 × 8.0 mm | 3173 mm³ | here; not printed |
+  | `joystick_handle_cube_11p5_h27_d2p75_dp8` (1 Dec) | 27.0 mm | 2.75 × 8.0 mm | 3178 mm³ | here; not printed |
 
   `simulations/ledex_femm/rig_geometry.py` uses the 27 mm cube on the metal joystick (`CUBE_STL`, the Ø2.9 file; cube at shaft z
   73.45-100.45). The push is still taken at world Z 137.18 (the 15.1 mm cube's mid-height on the printed shaft),
@@ -89,6 +92,24 @@ original part in `archive/`. On the rig it spans world Z 15.41-71.41 on the hold
 on the rig. The earlier 16 mm window revision (installed 1 Nov, since replaced) and the original arched version
 are in [`archive/joystick-1d-axis-constrainer/`](../archive/joystick-1d-axis-constrainer/). The socket opening
 in the home wall is closed in this revision, so the holder's cable must exit elsewhere.
+
+### Front-exit revisions (1 Dec 2026; `front_slit` printed and on the rig, user 2 Dec)
+
+So the constrainer can come off without taking the cube off. `make_front_exit.py` cuts the wide-window part: the
+4 mm top-plate slot continues through the front edge (the wall opposite the Ledex) and down the front face as a
+4 mm slit into a 17 mm wide front window that starts at the bottom of the socket ring; an 11 mm notch in the
+home-side socket ring (part z 0-10) lets the plunger and its pin head pass. To take it off: push the joystick fully
+forward, hold it, lift the constrainer straight up. The slot has no far end any more, so the old forward stop
+(~36.6 mm push at the cube) is gone. Two variants, differing only in the window height:
+
+| File | Window top (part z) | Straight lift with collar and link on (`check_snap_link.py lift`, 2 Dec) |
+| --- | --- | --- |
+| `..._ledex_front_slit` | 28 (lower half; slit on the upper half of the front face, the user's layout) | **does not clear**: the collar (part z ~42-48) is level with the slit and hits the front wall at pushes ≥ 25 mm; at 20 mm the cube hits the top plate |
+| `..._ledex_front_exit` | 53 (up to the top plate; slit only through the plate) | clears from a 30 mm push (cube 4.0 mm, collar 2.0 mm, plunger 1.6 mm; at 25 mm the cube hits) |
+
+Normal push (home stop to 15 mm, same check): both clear the collar by ≥ 3.2 mm, the link by 1.8 mm and the plunger
+by 3.9 mm, as the wide window does. `front_slit` only comes off if the collar is first slid down the arm, or with
+its window raised above the collar.
 
 ## Ledex 195224-230 reference model
 
