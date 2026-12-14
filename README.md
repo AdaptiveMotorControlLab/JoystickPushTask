@@ -107,9 +107,9 @@ The program keeps the original occurrence-driven state machine and trajectory lo
 rest-pad gate, the paw-release state (Case 5), the go-cue loop, the EVENTS writer loop, the digital
 success cue, the retractable-spout reward sequence and a shared normal-stop signal for all asynchronous
 loops. It requires LabVIEW and NI-DAQmx. Saved NI-MAX tasks are machine-local and must be imported or
-configured on each rig; the 20 August 2026 NI-DAQmx backup is
-[`ni-max/JoystickPushTask_NIMAX_2026-08-20.nce`](ni-max/JoystickPushTask_NIMAX_2026-08-20.nce)
-(it predates the go-cue task `GoCue_Dev1`).
+configured on each rig; the current NI-DAQmx backup (14 December 2026, includes the go-cue task
+`GoCue_Dev1`) is
+[`ni-max/JoystickPushTask_NIMAX_2026-12-14.nce`](ni-max/JoystickPushTask_NIMAX_2026-12-14.nce).
 
 At Stop the VI runs [`scripts/run_timing.bat`](scripts/run_timing.bat), which calls
 [`scripts/make_labview_timing.py`](scripts/make_labview_timing.py) (numpy only; the rig PC's Python 3.6.4
