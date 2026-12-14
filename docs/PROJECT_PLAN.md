@@ -16,7 +16,7 @@ Head-fixed mouse 1D forelimb object-push task, forked from the Mathis joystick-p
 - **Validation status:** only items stated as bench-validated, confirmed, passed or run in the sections below are verified. Anything marked pending, built, planned, untested or uncommitted is NOT verified. Record new results in the relevant section and here.
 
 ## Rig and DAQ
-- NI PCIe-6321, SCB-68A breakout (terminal map in `RIG_INVENTORY.md`). Saved NI-MAX tasks are incomplete; audit inline channels. NI-MAX backup: `ni-max/JoystickPushTask_NIMAX_2026-12-14.nce` (14 Dec; adds `GoCue_Dev1` to the 20 Aug backup, otherwise the same task/channel definitions).
+- NI PCIe-6321, SCB-68A breakout (terminal map in `RIG_INVENTORY.md`). Saved NI-MAX tasks are incomplete; audit inline channels. NI-MAX backup: `ni-max/JoystickPushTask_NIMAX_2026-12-14.nce` (14 Dec; replaces the 20 Aug backup, now only in git history; the only task/channel change is `GoCue_Dev1`).
 - Channels:
   - AI task `joysticklickframe_push`, continuous 10 kHz, order `ai1` (Y = push, white, queue idx 0), `ai0` (X = lateral, red, idx 1), `ai2` (rest pad, RSE 0–5 V). `joystick pos` = Y, X, 0, rest pad (idx 3, the slot the lab DataJoint layout calls FSR).
   - AO0 `MagnetPush_Dev1` (Ledex via Bürkert 8605; PVA unwired spare); AO1 `LickSpout_Dev1` (Actuonix L12-30-50-12-I, 0–5 V, own 12 V PSU).

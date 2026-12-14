@@ -28,13 +28,11 @@ NI-MAX device configuration:
 
 Configuration backup:
 
-- Current: full NI-DAQmx 17.0 configuration exported on 14/12/26 (NI System Configuration API,
-  `daqmx` expert, same `.nce` format as the MAX export). Only change in the task/channel definitions
-  since August: the go-cue task `GoCue_Dev1` (`Dev1/port0/line2`, on demand).
+- Full NI-DAQmx 17.0 configuration exported on 14/12/26 (NI System Configuration API, `daqmx`
+  expert, same `.nce` format as the MAX export). It replaces the 20/08/26 backup (in git history);
+  the only task/channel change since then is the go-cue task `GoCue_Dev1` (`Dev1/port0/line2`,
+  on demand).
   [`ni-max/JoystickPushTask_NIMAX_2026-12-14.nce`](ni-max/JoystickPushTask_NIMAX_2026-12-14.nce)
-- Previous: exported from `My System` on 20/08/26 after the X/Y-order fix and successful
-  GitHub-copy bench test.
-  [`ni-max/JoystickPushTask_NIMAX_2026-08-20.nce`](ni-max/JoystickPushTask_NIMAX_2026-08-20.nce)
 - This is a disaster-recovery snapshot, not a substitute for reviewing physical channels before
   import. Inline DAQmx channels created directly by LabVIEW may not appear as saved tasks.
 
